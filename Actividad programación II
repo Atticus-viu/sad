@@ -1,0 +1,105 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "modular-strand",
+   "metadata": {},
+   "source": [
+    "<img src=\"img/viu_logo.png\" width=\"200\"><img src=\"img/python_logo.png\" width=\"250\"> *Mario Cervera*"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "residential-exception",
+   "metadata": {},
+   "source": [
+    "# Programación Avanzada - Actividad Evaluable 2"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "available-removal",
+   "metadata": {
+    "tags": []
+   },
+   "source": [
+    "**Ejercicio 1.** (3 puntos) Bajo se presenta la implementación del algoritmo de búsqueda en anchura en grafos (BFS) tal y como se describió en clase.\n",
+    "\n",
+    "a) Extiende el algoritmo de manera que sea capaz de calcular el camino más corto entre dos nodos *u* y *v*. El algoritmo deberá terminar en el momento en que dicho camino sea encontrado, para así no recorrer parte del grafo de manera innecesaria. Una vez termine el algoritmo, los nodos que componen el camino deberán ser mostrados por pantalla en el siguiente formato: *u -> x<sub>1</sub> -> x<sub>2</sub> -> ... -> x<sub>n</sub> -> v*, donde {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>} son los nodos intermedios del camino que une *u* con *v*.\n",
+    "\n",
+    "b) Implementa algunas pruebas para el algoritmo desarrollado en el apartado a). Más en concreto, incluye el dibujo (representación gráfica) de un grafo no ponderado de tu elección y también su representación en formato de listas de adyacencia. Posteriormente, invoca el algoritmo sobre el grafo elegido para encontrar varios caminos de ejemplo."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "44e9fb3a-156b-4688-a0de-eaa05bf42739",
+   "metadata": {
+    "tags": []
+   },
+   "outputs": [],
+   "source": [
+    "def bfs(grafo, nodo_origen):\n",
+    "    estados = ['no_descubierto' for _ in grafo]\n",
+    "    cola_nodos_descubiertos = deque([nodo_origen])\n",
+    "    estados[nodo_origen] = 'descubierto'\n",
+    "    while len(cola_nodos_descubiertos) != 0:\n",
+    "        nodo_actual = cola_nodos_descubiertos.popleft()\n",
+    "        for nodo_adyacente in grafo[nodo_actual]:\n",
+    "            if estados[nodo_adyacente] == 'no_descubierto':\n",
+    "                estados[nodo_adyacente] = 'descubierto'\n",
+    "                cola_nodos_descubiertos.append(nodo_adyacente)\n",
+    "        estados[nodo_actual] = 'procesado'"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "fossil-chemistry",
+   "metadata": {},
+   "source": [
+    "**Ejercicio 2.** (2 puntos) Escribe una función recursiva que obtenga una lista (es decir, un objeto de tipo *list*) que incluya todos los números comprendidos entre $x$ e $y$ (ambos inclusive). La lista deberá estar ordenada de manera creciente. Por ejemplo, el resultado para $x=5$ e $y=9$ será $[5, 6, 7, 8, 9]$."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "official-encounter",
+   "metadata": {},
+   "source": [
+    "**Ejercicio 3.** (2 puntos) En este ejercicio, se pide implementar dos funciones que resuelvan el mismo problema. Una lo hará de manera iterativa (usando un bucle) y la otra lo hará de manera recursiva (sin usar un bucle). El problema consiste en obtener la posición de un carácter *c* en un string *s* (sin usar funciones predefinidas de Python que ya resuelven el problema de manera directa). Por ejemplo, dado el carácter *'t'* y el string *'Python'*, ambas funciones devolverán 2 como resultado, dado que el caracter *'t'* aparece en la posición 2 dentro del string *'Python'*. Si el carácter *c* no existe en *s*, el resultado debe ser -1."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "binding-keyboard",
+   "metadata": {},
+   "source": [
+    "**Ejercicio 4.** (3 puntos) Queremos comprar un objeto cuyo precio es *P*. En nuestro país, existe un conjunto *D={d<sub>1</sub>, d<sub>2</sub>, ..., d<sub>n</sub>}* de *denominaciones* distintas. Las denominaciones son los diferentes tipos de moneda disponibles. El objetivo es pagar *P* usando el menor número de monedas posible. Por ejemplo, si *P = 18* y las denominaciones *D={1,2,5}*, el resultado óptimo sería *{1,2,5,5,5}* dado que *1+2+5+5+5=18* y no es posible pagar ese precio usando un número inferior de monedas. Otra solución válida, pero no óptima, sería {1,1,1,5,5,5} dado que 1+1+1+5+5+5=18, pero esta vez el número usado de monedas es superior (6 en lugar de 5).\n",
+    "\n",
+    "a) Implementa un algoritmo voraz para este problema. Nota: la lista de denominaciones puede llegar desordenada y el resultado obtenido se puede presentar en cualquier orden.\n",
+    "\n",
+    "b) ¿La estrategia voraz que has implementado obtiene siempre una solución óptima? Si la respuesta es sí, justfica porqué. Si la respuesta es no, proporciona un contraejemplo que lo demuestre."
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.2"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
